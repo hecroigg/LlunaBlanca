@@ -283,8 +283,32 @@ function Footer({ language }) {
 }
 
 function TariffGroup({ group, language }) {
- const ui=UI[language];
- return <section className="tariff-group" id={group.id}><h3>{group.label}</h3><p>{group.intro}</p><div className="tariff-list">{group.items.map(item => <article className="tariff-row" key={item.name}><div><h4>{item.name}</h4><p>{item.desc}</p><small>{item.detail}</small></div><div className="tariff-action"><strong>{item.price}</strong><a href={bookingUrl(language,item.name)} target="_blank" rel="noreferrer" className="text-link" aria-label={`${ui.book}: ${item.name}`} data-conversion="booking">{ui.book}<ArrowUpRight size={15} aria-hidden="true" /></a></div></article>)}</div></section>;
+  const ui = UI[language];
+  return (
+    <section className="tariff-group" id={group.id}>
+      <h3>{group.label}</h3>
+      <p>{group.intro}</p>
+      <div className="tariff-list">
+        {group.items.map(item => (
+          <article className="tariff-row" key={item.name}>
+            <div>
+              <h4>{item.pageKey ? (
+                <a href={routeFor(item.pageKey, language)}>{item.name}<ArrowRight size={16} aria-hidden="true" /></a>
+              ) : item.name}</h4>
+              <p>{item.desc}</p>
+              <small>{item.detail}</small>
+            </div>
+            <div className="tariff-action">
+              <strong>{item.price}</strong>
+              <a href={bookingUrl(language, item.name)} target="_blank" rel="noreferrer" className="text-link" aria-label={`${ui.book}: ${item.name}`} data-conversion="booking">
+                {ui.book}<ArrowUpRight size={15} aria-hidden="true" />
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
 }
 
 function ServicePage({ route }) {
@@ -292,7 +316,7 @@ function ServicePage({ route }) {
  const groups=getGroups(language).filter(g => page.groupIds.includes(g.id));
  const related=page.item ? featured.filter(k=>k!==key).concat(page.parent) : categories.filter(k=>k!==key).concat(key==='massages'?featured.slice(0,2):key==='beauty'?['facial']:[]);
  return <><section className="shell service-hero"><nav className="breadcrumbs" aria-label={ui.home}><a href={routeFor('home',language)}>{ui.home}</a><span aria-hidden="true">/</span>{page.parent!=='home'&&<><a href={routeFor(page.parent,language)}>{ui.categories[categories.indexOf(page.parent)]}</a><span aria-hidden="true">/</span></>}<span aria-current="page">{page.item?.name || ui.categories[categories.indexOf(key)]}</span></nav><div className="service-hero-grid"><div><p className="eyebrow">Lluna Blanca · {ui.experience}</p><h1>{page.title}</h1><p className="lead">{page.intro}</p>{page.item&&<p className="service-price">{page.item.price}<small>{ui.appointment}</small></p>}<div className="hero-buttons"><Booking language={language} treatment={page.item?.name || page.title} /><a className="button button-outline" href={page.item?'#sesion':'#tarifas'}>{page.item?ui.session:ui.treatments}<ArrowRight size={16} aria-hidden="true" /></a></div></div><img src={key==='beauty'||key==='facial'?PHOTOS.manicure:key==='therapies'?PHOTOS.room:PHOTOS.massage1} alt={ui.imageAlts[key==='beauty'||key==='facial'?2:key==='therapies'?1:0]} width="767" height="678" fetchPriority="high" /></div></section>
- {page.item ? <section className="section shell treatment-explanation"><p className="eyebrow">{page.item.name}</p><h2>{ui.details}</h2><p>{page.explanation}</p></section> : <section className="section tariff-section" id="tarifas"><div className="shell"><p className="eyebrow">{COPY[language].services.eyebrow}</p><h2>{ui.treatments}</h2>{groups.length>1&&<nav className="tariff-jumps" aria-label={ui.treatments}>{groups.map(group=><a href={`#${group.id}`} key={group.id}>{group.label}</a>)}</nav>}{groups.map(group=><TariffGroup key={group.id} group={group} language={language} />)}</div></section>}
+ {page.item ? <section className="section shell treatment-explanation"><p className="eyebrow">{page.item.name}</p><h2>{ui.treatmentOverview}</h2><p>{page.explanation}</p></section> : <section className="section tariff-section" id="tarifas"><div className="shell"><p className="eyebrow">{COPY[language].services.eyebrow}</p><h2>{ui.treatments}</h2>{groups.length>1&&<nav className="tariff-jumps" aria-label={ui.treatments}>{groups.map(group=><a href={`#${group.id}`} key={group.id}>{group.label}</a>)}</nav>}{groups.map(group=><TariffGroup key={group.id} group={group} language={language} />)}</div></section>}
  <section className="section session-section" id="sesion"><div className="shell"><h2>{ui.session}</h2><div className="session-grid">{ui.sessionSteps.map(([title,text],i)=><article key={title}><span>0{i+1}</span><h3>{title}</h3><p>{text}</p></article>)}</div></div></section><Faq language={language} items={page.faqs} /><section className="section shell related-section"><h2>{ui.related}</h2><div>{related.map(k=><a className="button button-outline" href={routeFor(k,language)} key={k}>{pageContent(k,language).item?.name || ui.categories[categories.indexOf(k)]}<ArrowUpRight size={16} aria-hidden="true" /></a>)}</div></section><FinalCTA language={language} /></>;
 }
 

@@ -621,3 +621,17 @@ html{scroll-padding-top:95px}body{background:var(--ivory);color:var(--ink);font-
     transform: none;
   }
 }
+
+.tariff-row h4 a {
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: .15em;
+}
+.tariff-row h4 a:hover {
+  text-decoration-color: currentColor;
+}
+.tariff-row h4 a svg {
+  display: inline-block;
+  margin-inline-start: .4em;
+  vertical-align: middle;
+}

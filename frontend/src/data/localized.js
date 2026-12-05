@@ -40,7 +40,7 @@ export const UI = {
   homeDescription: 'Masajes, terapias naturales y estética facial y corporal en Blanes. Nuri e Isa te atienden con 15 años de experiencia. Reserva por WhatsApp o teléfono.',
   book: 'Reservar cita', whatsappBook: 'Reservar por WhatsApp', explore: 'Ver tratamientos', appointment: 'Con cita previa', personal: 'Atención personalizada', location: 'Blanes, Girona', skip: 'Saltar al contenido', home: 'Inicio', from: 'Desde', consult: 'Consultar', allPrices: 'Ver tratamientos y precios', category: 'Explora nuestros servicios', servicesTitle: '¿Cómo te apetece cuidarte?', serviceIntro: 'Desde un masaje para soltar tensión hasta un tratamiento facial. Consulta las opciones y sus precios.',
   categories: ['Masajes', 'Estética y belleza', 'Terapias naturales'], categoryDescriptions: ['Relajante, descontracturante y drenante-circulatorio. Un cuidado adaptado a ti.', 'Higiene facial, rituales, cuidado corporal, manicura y pedicura.', 'Reflexología y reiki para dedicar un espacio a tu bienestar.'],
-  featured: 'ENCUENTRA TU MOMENTO', featuredTitle: 'Tres formas de empezar', featuredIntro: 'Una pausa para desconectar, un masaje para zonas con tensión o un cuidado facial.', details: 'Ver tratamiento',
+  featured: 'ENCUENTRA TU MOMENTO', featuredTitle: 'Tres formas de empezar', featuredIntro: 'Una pausa para desconectar, un masaje para zonas con tensión o un cuidado facial.', details: 'Ver tratamiento', treatmentOverview: 'En qué consiste el tratamiento',
   teamEyebrow: 'EL LADO HUMANO DE LLUNA BLANCA', teamTitle: 'Nuri e Isa, 15 años de experiencia', teamIntro: 'Te escuchamos y te orientamos para que encuentres el masaje, la terapia o el tratamiento de estética que mejor encaje contigo.', nuri: 'Masajes y terapias de bienestar', nuriText: 'Nuri se ocupa principalmente de los masajes, la reflexología y el reiki. El ritmo y la presión del masaje se adaptan a cada persona.', isa: 'Estética facial y corporal', isaText: 'Isa cuida la parte de estética: higiene y rituales faciales, tratamientos corporales, manicura y pedicura.',
   values: [['A tu ritmo', 'Sesiones con cita previa y un trato cercano.'], ['Todo en un mismo espacio', 'Masajes, bienestar y estética en Blanes.'], ['Puedes preguntar primero', 'Te orientamos por teléfono o WhatsApp antes de reservar.']],
   galleryTitle: 'El centro por dentro', galleryOpen: 'Ampliar foto', galleryPrevious: 'Foto anterior', galleryNext: 'Foto siguiente', galleryText: 'Fotografías reales de nuestro centro y nuestros tratamientos.', reviewsTitle: 'Conoce las experiencias de quienes nos visitan', reviewsText: 'Consulta las opiniones publicadas en el perfil de Google de Lluna Blanca.', reviews: 'Ver opiniones en Google', writeReview: 'Compartir mi experiencia',
@@ -57,7 +57,7 @@ export const UI = {
   homeDescription: 'Massatges, teràpies naturals i estètica facial i corporal a Blanes. La Nuri i la Isa t’atenen amb 15 anys d’experiència. Reserva per WhatsApp o telèfon.',
   book: 'Reservar cita', whatsappBook: 'Reservar per WhatsApp', explore: 'Veure tractaments', appointment: 'Amb cita prèvia', personal: 'Atenció personalitzada', location: 'Blanes, Girona', skip: 'Saltar al contingut', home: 'Inici', from: 'Des de', consult: 'Consultar', allPrices: 'Veure tractaments i preus', category: 'Explora els nostres serveis', servicesTitle: 'Com et ve de gust cuidar-te?', serviceIntro: 'Des d’un massatge per alleujar la tensió fins a un tractament facial. Consulta les opcions i els preus.',
   categories: ['Massatges', 'Estètica i bellesa', 'Teràpies naturals'], categoryDescriptions: ['Relaxant, descontracturant i drenant-circulatori. Un tracte adaptat a tu.', 'Higiene facial, rituals, cura corporal, manicura i pedicura.', 'Reflexologia i reiki per dedicar un espai al teu benestar.'],
-  featured: 'TROBA EL TEU MOMENT', featuredTitle: 'Tres maneres de començar', featuredIntro: 'Una pausa per desconnectar, un massatge per a zones amb tensió o una cura facial.', details: 'Veure tractament',
+  featured: 'TROBA EL TEU MOMENT', featuredTitle: 'Tres maneres de començar', featuredIntro: 'Una pausa per desconnectar, un massatge per a zones amb tensió o una cura facial.', details: 'Veure tractament', treatmentOverview: 'En què consisteix el tractament',
   teamEyebrow: 'EL COSTAT HUMÀ DE LLUNA BLANCA', teamTitle: 'Nuri i Isa, 15 anys d’experiència', teamIntro: 'T’escoltem i t’orientem perquè trobis el massatge, la teràpia o el tractament d’estètica que més et convingui.', nuri: 'Massatges i teràpies de benestar', nuriText: 'La Nuri s’ocupa principalment dels massatges, la reflexologia i el reiki. El ritme i la pressió del massatge s’adapten a cada persona.', isa: 'Estètica facial i corporal', isaText: 'La Isa cuida la part d’estètica: higiene i rituals facials, tractaments corporals, manicura i pedicura.',
   values: [['Al teu ritme', 'Sessions amb cita prèvia i un tracte proper.'], ['Tot en un mateix espai', 'Massatges, benestar i estètica a Blanes.'], ['Pots preguntar primer', 'T’orientem per telèfon o WhatsApp abans de reservar.']],
   galleryTitle: 'El centre per dins', galleryOpen: 'Ampliar foto', galleryPrevious: 'Foto anterior', galleryNext: 'Foto següent', galleryText: 'Fotografies reals del nostre centre i dels nostres tractaments.', reviewsTitle: 'Coneix les experiències de qui ens visita', reviewsText: 'Consulta les opinions publicades al perfil de Google de Lluna Blanca.', reviews: 'Veure opinions a Google', writeReview: 'Compartir la meva experiència',
@@ -74,7 +74,7 @@ export const UI = {
   homeDescription: 'Massage, natural therapies and beauty treatments in Blanes. Nuri and Isa bring 15 years of experience to your care. Book by WhatsApp or phone.',
   book: 'Book an appointment', whatsappBook: 'Book on WhatsApp', explore: 'Explore treatments', appointment: 'By appointment', personal: 'Personalised care', location: 'Blanes, Girona', skip: 'Skip to content', home: 'Home', from: 'From', consult: 'Ask for prices', allPrices: 'See treatments and prices', category: 'Explore our services', servicesTitle: 'How would you like to feel cared for?', serviceIntro: 'From a massage to ease tension to a facial treatment. Explore the options and see what each one costs.',
   categories: ['Massage', 'Beauty treatments', 'Natural therapies'], categoryDescriptions: ['Relaxing, tension-release and draining/circulatory massage. Care adapted to you.', 'Facial cleansing, rituals, body care, manicures and pedicures.', 'Reflexology and reiki to make time for your wellbeing.'],
-  featured: 'FIND YOUR MOMENT', featuredTitle: 'Three ways to begin', featuredIntro: 'A pause to switch off, a massage for tense areas or a facial treatment.', details: 'Explore treatment',
+  featured: 'FIND YOUR MOMENT', featuredTitle: 'Three ways to begin', featuredIntro: 'A pause to switch off, a massage for tense areas or a facial treatment.', details: 'Explore treatment', treatmentOverview: 'What the treatment involves',
   teamEyebrow: 'THE PEOPLE BEHIND LLUNA BLANCA', teamTitle: 'Nuri and Isa, 15 years of experience', teamIntro: 'Tell us what you need and we’ll help you choose the massage, natural therapy or beauty treatment that suits you.', nuri: 'Massage and wellness therapies', nuriText: 'Nuri focuses mainly on massage, reflexology and reiki. Massage pressure and pace are adapted to each person.', isa: 'Facial and body beauty treatments', isaText: 'Isa looks after beauty treatments: facial cleansing and rituals, body treatments, manicures and pedicures.',
   values: [['At your pace', 'Sessions by appointment and warm, personal care.'], ['All in one space', 'Massage, wellness and beauty in Blanes.'], ['Ask us first', 'We can guide you by phone or WhatsApp before you book.']],
   galleryTitle: 'Inside the studio', galleryOpen: 'Enlarge photo', galleryPrevious: 'Previous photo', galleryNext: 'Next photo', galleryText: 'Real photographs of our studio and treatments.', reviewsTitle: 'Discover our visitors’ experiences', reviewsText: 'Read the reviews published on Lluna Blanca’s Google profile.', reviews: 'Read reviews on Google', writeReview: 'Share my experience',
@@ -97,7 +97,7 @@ const translatedGroups = {
  ['Teràpies de benestar','Sessions individuals de reflexologia, reiki i acompanyament personal.',[
  ['Reflexologia · 1 sessió','Treball manual en punts reflexos del peu orientat al benestar general.'],['Reiki · 1 sessió','Sessió orientada a la relaxació i al benestar personal.'],['Tarot · sessió d’1 hora','Sessió individual d’acompanyament.'],['Tarot · sessió de 30 min','Sessió individual d’acompanyament.']]],
  ['Estètica i facial','Cura facial, manicura i pedicura amb opcions per a diferents necessitats.',[
- ['Higiene completa','Neteja facial completa per a la cura habitual de la pell.'],['Ritual Vitality-Aquah','Ritual facial d’hidratació i vitalitat.'],['Ritual Gold','Ritual facial de cura intensiva.'],['Ritual Vit C','Ritual facial amb vitamina C.'],['Massatge facial ritual lifting','Massatge facial manual dins d’un ritual de cura.'],['Fils de col·lagen · 1a sessió','Tractament estètic facial amb fils de col·lagen.'],['Lifting, tint de pestanyes i laminat de celles','Servei combinat per a la cura de pestanyes i celles.'],['Manicura · tradicional completa','Cura i esmaltat tradicional de mans.'],['Manicura · semipermanent','Manicura amb esmaltat semipermanent.'],['Manicura · acrigel / soft gel','Manicura amb acabat acrigel o soft gel.'],['Parafina · 1 sessió','Tractament de parafina per a la cura de les mans.'],['Parafina · 6 sessions','Bo de sis sessions de parafina.'],['Pedicura · pedi spa','Cura spa per als peus.'],['Pedicura · pedi spa esmalt','Pedicura spa amb esmaltat.'],['Pedicura · pedi spa permanent','Pedicura spa amb esmaltat permanent.']]],
+ ['Higiene facial completa','Neteja facial completa per a la cura habitual de la pell.'],['Ritual Vitality-Aquah','Ritual facial d’hidratació i vitalitat.'],['Ritual Gold','Ritual facial de cura intensiva.'],['Ritual Vit C','Ritual facial amb vitamina C.'],['Massatge facial ritual lifting','Massatge facial manual dins d’un ritual de cura.'],['Fils de col·lagen · 1a sessió','Tractament estètic facial amb fils de col·lagen.'],['Lifting, tint de pestanyes i laminat de celles','Servei combinat per a la cura de pestanyes i celles.'],['Manicura · tradicional completa','Cura i esmaltat tradicional de mans.'],['Manicura · semipermanent','Manicura amb esmaltat semipermanent.'],['Manicura · acrigel / soft gel','Manicura amb acabat acrigel o soft gel.'],['Parafina · 1 sessió','Tractament de parafina per a la cura de les mans.'],['Parafina · 6 sessions','Bo de sis sessions de parafina.'],['Pedicura · pedi spa','Cura spa per als peus.'],['Pedicura · pedi spa esmalt','Pedicura spa amb esmaltat.'],['Pedicura · pedi spa permanent','Pedicura spa amb esmaltat permanent.']]],
  ['Aparells estètics','Serveis d’aparells estètics que es valoren de manera personalitzada.',[
  ['Depilació làser','Servei de depilació làser amb cita prèvia.'],['Ultrasons','Tractament estètic amb ultrasons.'],['Radiofreqüència facial i corporal','Tractament de radiofreqüència facial o corporal.']]],
  ],
@@ -140,6 +140,57 @@ const categoryTranslations = {
  ['Natural therapies in Blanes','Reflexology and reiki at Lluna Blanca, a wellness studio in Blanes. Sessions at €30. Warm care and appointment enquiries by WhatsApp or phone.','Nuri offers personal, welcoming care during wellness sessions. You can book reflexology or reiki in a calm setting in central Blanes.'],
  ],
 };
+const treatmentParents = { relaxing: 'massages', tension: 'massages', facial: 'beauty' };
+const treatmentCopy = {
+  es: {
+    location: 'en Blanes',
+    facialSearchName: 'Limpieza facial',
+    relaxing: [
+      'Nuri combina movimientos manuales suaves y continuos para ayudarte a desconectar.',
+      'Antes de empezar, Nuri te pregunta qué zonas quieres trabajar y qué presión te resulta cómoda. Durante el masaje mantiene un ritmo pausado y adapta los movimientos a tus preferencias.',
+    ],
+    tension: [
+      'Nuri centra el masaje manual en las zonas donde notas más tensión.',
+      'La sesión empieza hablando de las zonas que quieres trabajar. Nuri ajusta la presión contigo y dedica más tiempo a esas zonas. Si prefieres un ritmo suave y continuo, puedes elegir el masaje relajante.',
+    ],
+    facial: [
+      'Isa realiza la limpieza facial completa para el cuidado habitual de la piel.',
+      'Isa te pregunta qué buscas y te explica cómo será la limpieza facial. Si te interesa un cuidado distinto, también puede orientarte sobre los rituales faciales disponibles en el centro.',
+    ],
+  },
+  ca: {
+    location: 'a Blanes',
+    facialSearchName: 'Higiene facial',
+    relaxing: [
+      'La Nuri combina moviments manuals suaus i continus per ajudar-te a desconnectar.',
+      'Abans de començar, la Nuri et pregunta quines zones vols treballar i quina pressió et resulta còmoda. Durant el massatge manté un ritme pausat i adapta els moviments a les teves preferències.',
+    ],
+    tension: [
+      'La Nuri centra el massatge manual en les zones on notes més tensió.',
+      'La sessió comença parlant de les zones que vols treballar. La Nuri ajusta la pressió amb tu i dedica més temps a aquestes zones. Si prefereixes un ritme suau i continu, pots triar el massatge relaxant.',
+    ],
+    facial: [
+      'La Isa fa la higiene facial completa per a la cura habitual de la pell.',
+      'La Isa et pregunta què busques i t’explica com serà la higiene facial. Si t’interessa una altra mena de cura, també et pot orientar sobre els rituals facials disponibles al centre.',
+    ],
+  },
+  en: {
+    location: 'in Blanes',
+    facialSearchName: 'Facial cleansing',
+    relaxing: [
+      'Nuri uses gentle, continuous massage movements to help you unwind.',
+      'Before the massage, Nuri asks which areas you would like to focus on and how much pressure feels comfortable. She keeps a steady, unhurried pace and adapts the movements to suit you.',
+    ],
+    tension: [
+      'Nuri focuses the massage on the areas where you feel the most tension.',
+      'The session starts with a conversation about the areas you would like Nuri to work on. She adjusts the pressure with you and spends more time on those areas. Choose the relaxing massage if you prefer a gentler, steady pace.',
+    ],
+    facial: [
+      'Isa offers complete facial cleansing for regular skin care.',
+      'Isa asks what you are looking for and explains what the facial cleansing involves. If you have a different type of facial care in mind, she can talk you through the other facial treatments available at the studio.',
+    ],
+  },
+};
 export function pageContent(key, language) {
  const ui = UI[language];
  if (key === 'home') return { title: `${ui.heroA} ${ui.heroB}`, description: ui.homeDescription };
@@ -151,17 +202,22 @@ export function pageContent(key, language) {
    return { ...original, title: translated?.[0] || original.title, description: translated?.[1] || original.description, intro: translated?.[2] || original.intro,
      faqs: language === 'es' ? original.faqs.map(f => [f.q,f.a]) : [COPY[language].faq.items[index === 0 ? 1 : index === 1 ? 2 : 5], COPY[language].faq.items[3], COPY[language].faq.items[4]], parent: 'home' };
  }
- const featured = { relaxing: ['masajes',1,'massages'], tension: ['masajes',0,'massages'], facial: ['estetica',0,'beauty'] }[key];
- if (featured) {
-  const item = getGroups(language).find(g => g.id === featured[0]).items[featured[1]];
-  const extra = {
-   es: { relaxing: 'Puede ser una opción si buscas parar y dedicarte un rato de calma. El ritmo y la presión se comentan antes de empezar.', tension: 'Puede ser una opción si notas tensión acumulada y buscas un trabajo manual más centrado en esas zonas. Antes de empezar comentamos contigo el enfoque y la presión.', facial: 'La higiene facial completa es una opción de cuidado habitual de la piel. Isa te orienta sobre las alternativas de higiene y los rituales faciales disponibles.' },
-   ca: { relaxing: 'Pot ser una opció si busques parar i dedicar-te una estona de calma. El ritme i la pressió es comenten abans de començar.', tension: 'Pot ser una opció si notes tensió acumulada i busques un treball manual més centrat en aquestes zones. Abans de començar comentem amb tu l’enfocament i la pressió.', facial: 'La higiene facial completa és una opció de cura habitual de la pell. La Isa t’orienta sobre les alternatives d’higiene i els rituals facials disponibles.' },
-   en: { relaxing: 'An option if you want to slow down and make time for calm. Pressure and pace are discussed before the session begins.', tension: 'An option if you feel accumulated tension and want manual massage focused on those areas. We discuss the approach and pressure with you before starting.', facial: 'Complete facial cleansing is an option for regular skin care. Isa can explain the cleansing options and facial rituals available.' },
-  };
-  const durationQ = { es: '¿Cuánto dura la sesión?', ca: 'Quant dura la sessió?', en: 'How long is the session?' };
-  const durationA = { es: 'La tarifa publicada no especifica la duración. Consúltala por WhatsApp o teléfono antes de confirmar tu cita.', ca: 'La tarifa publicada no especifica la durada. Consulta-la per WhatsApp o telèfon abans de confirmar la cita.', en: 'The published price does not specify session length. Please ask by WhatsApp or phone before confirming your appointment.' };
-  return { title: `${item.name} ${language === 'es' ? 'en' : language === 'ca' ? 'a' : 'in'} Blanes`, description: `${item.name} · ${item.price}. ${item.desc} ${ui.book}: ${CONTACT.phoneDisplay}.`, intro: item.desc, explanation: extra[language][key], item, parent: featured[2], groupIds: [], faqs: [[durationQ[language],durationA[language]], COPY[language].faq.items[3],COPY[language].faq.items[4]] };
+ const parent = treatmentParents[key];
+ if (parent) {
+   const item = getGroups(language).flatMap(group => group.items).find(service => service.pageKey === key);
+   const treatment = treatmentCopy[language];
+   const [intro, explanation] = treatment[key];
+   const searchName = key === 'facial' ? treatment.facialSearchName : item.name;
+   const title = `${searchName} ${treatment.location}`;
+   return {
+     title,
+     seoTitle: `${title} · ${item.price}`,
+     description: `${title} · ${item.price}. ${intro} ${ui.whatsappBook}.`,
+     intro, explanation, item, parent, groupIds: [],
+     faqs: key === 'facial'
+       ? [COPY[language].faq.items[2], COPY[language].faq.items[3], COPY[language].faq.items[4]]
+       : [COPY[language].faq.items[1], COPY[language].faq.items[3], COPY[language].faq.items[4]],
+   };
  }
  return { title: ui.notFound, description: ui.notFoundText };
 }
