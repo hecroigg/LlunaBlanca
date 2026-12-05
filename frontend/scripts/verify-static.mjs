@@ -15,6 +15,9 @@ for(const [route,doc] of documents){
  assert.equal(doc.querySelector('link[rel="canonical"]').href,'https://www.llunablancablanes.com'+route,`${route}: canonical`);
  assert.deepEqual([...doc.querySelectorAll('link[hreflang]')].map(x=>x.hreflang).sort(),['ca','en','es','x-default']);
  assert.ok(doc.querySelector('meta[name="description"]').content.length>30);
+ const heroImage=doc.querySelector('img[fetchpriority="high"]');
+ const preloadedImage=doc.querySelector('head link[rel="preload"][as="image"]');
+ assert.equal(preloadedImage?.href,heroImage?.src,`${route}: preload the displayed hero image`);
  const scripts=doc.querySelectorAll('script[type="application/ld+json"]');assert.equal(scripts.length,1);
  const graph=JSON.parse(scripts[0].textContent)['@graph'];schemas++;
  for(const node of graph){assert.notEqual(node['@type'],'AggregateRating');if(node['@type']==='Service'){services++;assert.ok(node.name);if(node.offers)assert.equal(node.offers.priceCurrency,'EUR');}if(node['@type']==='FAQPage')for(const qa of node.mainEntity){assert.ok(doc.body.textContent.includes(qa.name),`${route}: visible question`);assert.ok(doc.body.textContent.includes(qa.acceptedAnswer.text),`${route}: visible answer`);}}
@@ -24,5 +27,5 @@ for(const [route,doc] of documents){
 const sitemap=new JSDOM(await readFile(path.join(root,'sitemap.xml'),'utf8'),{contentType:'application/xml'}).window.document;
 assert.equal(sitemap.querySelectorAll('url').length,30);
 const missing=new JSDOM(await readFile(path.join(root,'404.html'),'utf8')).window.document;assert.ok(missing.querySelector('meta[name="robots"]').content.includes('noindex'));
-for(const font of ['cormorant-normal','cormorant-italic','outfit-normal'])assert.ok((await stat(path.join(root,'fonts',font+'.woff2'))).size>5000);
+for(const font of ['newsreader-latin-variable','source-sans-3-latin-variable'])assert.ok((await stat(path.join(root,'fonts',font+'.woff2'))).size>5000);
 console.log(`PASS: ${documents.size} prerendered pages, ${links} links, ${schemas} JSON-LD graphs, ${services} services, 30 sitemap URLs, localized FAQs, booking destinations, assets and 404.`);
