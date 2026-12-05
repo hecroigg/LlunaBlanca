@@ -27,5 +27,5 @@ for(const [route,doc] of documents){
 const sitemap=new JSDOM(await readFile(path.join(root,'sitemap.xml'),'utf8'),{contentType:'application/xml'}).window.document;
 assert.equal(sitemap.querySelectorAll('url').length,30);
 const missing=new JSDOM(await readFile(path.join(root,'404.html'),'utf8')).window.document;assert.ok(missing.querySelector('meta[name="robots"]').content.includes('noindex'));
-for(const font of ['newsreader-latin-variable','source-sans-3-latin-variable'])assert.ok((await stat(path.join(root,'fonts',font+'.woff2'))).size>5000);
+for(const font of ['cormorant-normal','cormorant-italic','outfit-normal'])assert.ok((await stat(path.join(root,'fonts',font+'.woff2'))).size>5000);
 console.log(`PASS: ${documents.size} prerendered pages, ${links} links, ${schemas} JSON-LD graphs, ${services} services, 30 sitemap URLs, localized FAQs, booking destinations, assets and 404.`);

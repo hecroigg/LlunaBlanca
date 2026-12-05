@@ -6,7 +6,7 @@ const require=createRequire(import.meta.url);
 const root=path.resolve(process.cwd()), buildDir=path.join(root,'build');
 const bundle=path.join(root,'scripts','.prerender.cjs');
 await build({entryPoints:[path.join(root,'scripts/prerender-entry.jsx')],outfile:bundle,bundle:true,platform:'node',format:'cjs',jsx:'automatic',loader:{'.js':'jsx','.css':'empty'},external:['react','react-dom','react-dom/server'],alias:{'@':path.join(root,'src')},define:{'process.env.NODE_ENV':'"production"'},logLevel:'warning'});
-const {render,ROUTES,SITE_URL,LANGUAGES,UI,COPY,CONTACT,IMAGES,PHOTOS,pageContent,getGroups,routeFor}=require(bundle);
+const {render,ROUTES,SITE_URL,LANGUAGES,UI,COPY,CONTACT,PHOTOS,pageContent,getGroups,routeFor}=require(bundle);
 const template=await readFile(path.join(buildDir,'index.html'),'utf8');
 const escape=value=>String(value).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const json=value=>JSON.stringify(value).replaceAll('<','\\u003c');
@@ -41,8 +41,8 @@ function schema(key,language,content,url) {
 async function emit(key,language,route) {
  const content=pageContent(key,language),url=abs(route);
  let html=template.replace(/<html lang="[^"]+">/,`<html lang="${language}">`);
- const serviceImage = { therapies: PHOTOS.room, beauty: PHOTOS.manicure, facial: PHOTOS.manicure };
- const heroImage = key === 'home' ? IMAGES.hero : (serviceImage[key] || PHOTOS.massage1);
+ const serviceImages = { therapies: PHOTOS.room, beauty: PHOTOS.manicure, facial: PHOTOS.manicure };
+ const heroImage = key === 'home' ? PHOTOS.roomHero : (serviceImages[key] || PHOTOS.massage1);
  if(!UI[language].legalTitles[key]) html=html.replace(/(<link rel="preload" as="image" href=")[^"]+("[^>]*>)/,`$1${heroImage}$2`);
  else html=html.replace(/<link rel="preload" as="image"[^>]*>/,'');
  const title=content.title.includes('Lluna Blanca')?content.title:content.title+' | Lluna Blanca';

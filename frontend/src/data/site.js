@@ -29,6 +29,7 @@ export const PHOTOS = {
   massage1: "/images/masaje-lluna-blanca.webp",
   massage2: "/images/masaje-aceites-blanes.webp",
   room: "/images/sala-masajes-blanes.webp",
+  roomHero: "/images/sala-masajes-portada.webp",
   manicure: "/images/estetica-manicura-blanes.webp",
   storefront: "/images/centro-lluna-blanca-blanes.webp",
 };
