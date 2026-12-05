@@ -29,6 +29,7 @@ export const PHOTOS = {
   massage1: "/images/masaje-lluna-blanca.webp",
   massage2: "/images/masaje-aceites-blanes.webp",
   room: "/images/sala-masajes-blanes.webp",
+  roomHero: "/images/sala-masajes-portada.webp",
   manicure: "/images/estetica-manicura-blanes.webp",
   storefront: "/images/centro-lluna-blanca-blanes.webp",
 };
@@ -55,8 +56,8 @@ export const SERVICE_GROUPS = [
     intro: "Sesiones adaptadas a cada persona, con un ritmo y una presión ajustados a lo que necesitas.",
     landing: "/masajes-blanes/",
     items: [
-      { name: "Masaje descontracturante", desc: "Trabajo manual centrado en zonas con tensión acumulada.", detail: "Cita previa", price: "40 €" },
-      { name: "Masaje relajante", desc: "Maniobras suaves y continuas para favorecer la calma y la desconexión.", detail: "Cita previa", price: "40 €" },
+      { pageKey: "tension", name: "Masaje descontracturante", desc: "Trabajo manual centrado en zonas con tensión acumulada.", detail: "Cita previa", price: "40 €" },
+      { pageKey: "relaxing", name: "Masaje relajante", desc: "Maniobras suaves y continuas para favorecer la calma y la desconexión.", detail: "Cita previa", price: "40 €" },
       { name: "Masaje drenante – circulatorio", desc: "Movimientos rítmicos orientados a aportar una sensación de ligereza.", detail: "Cita previa", price: "40 €" },
       { name: "Ritual peeling corporal", desc: "Ritual de exfoliación corporal para cuidar y suavizar la piel.", detail: "Cita previa", price: "45 €" },
       { name: "Bono 3 masajes", desc: "Tres sesiones para utilizar a tu ritmo. Precio habitual: 120 €.", detail: "3 sesiones", price: "100 €" },
@@ -111,7 +112,7 @@ export const SERVICE_GROUPS = [
     intro: "Cuidado facial, manicura y pedicura con opciones para distintas necesidades.",
     landing: "/estetica-blanes/",
     items: [
-      { name: "Higiene completa", desc: "Limpieza facial completa para el cuidado habitual de la piel.", detail: "Cita previa", price: "32 €" },
+      { pageKey: "facial", name: "Limpieza facial completa", desc: "Limpieza facial completa para el cuidado habitual de la piel.", detail: "Cita previa", price: "32 €" },
       { name: "Ritual Vitality-Aquah", desc: "Ritual facial de hidratación y vitalidad.", detail: "Cita previa", price: "38 €" },
       { name: "Ritual Gold", desc: "Ritual facial de cuidado intensivo.", detail: "Cita previa", price: "40 €" },
       { name: "Ritual Vit C", desc: "Ritual facial con vitamina C.", detail: "Cita previa", price: "38 €" },

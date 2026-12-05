@@ -1,17 +1,34 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowRight, ArrowUpRight, CalendarDays, Check, ChevronDown, Clock3, Flower2, Heart, Leaf, MapPin, Menu, MessageCircle, Phone, Sparkles, X, Instagram } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, CalendarDays, Check, ChevronDown, ChevronLeft, ChevronRight, Clock3, Flower2, Heart, Leaf, MapPin, Maximize2, Menu, MessageCircle, Phone, Sparkles, X, Instagram } from 'lucide-react';
 import { CONTACT, PHOTOS } from '../../data/site';
 import { COPY, LANGUAGE_OPTIONS } from '../../context/LanguageContext';
 import { UI, routeFor, bookingUrl, getGroups, pageContent } from '../../data/localized';
 import { LEGAL_CONTENT } from '../../data/legal';
+import { Dialog, DialogContent, DialogTitle } from '../ui/dialog';
+import { MoonObject } from './MoonObject';
 
 const categories = ['massages', 'beauty', 'therapies'];
 const featured = ['relaxing', 'tension', 'facial'];
-const categoryImages = [PHOTOS.massage1, PHOTOS.manicure, PHOTOS.room];
+const categoryMedia = [
+  { src: PHOTOS.massage1, width: 767, height: 678, price: '40 €' },
+  { src: PHOTOS.manicure, width: 762, height: 1020, price: '10 €' },
+  { src: PHOTOS.room, width: 1200, height: 897, price: '30 €' },
+];
+const featuredMedia = [
+  { src: PHOTOS.massage2, width: 768, height: 699, alt: 0 },
+  { src: PHOTOS.massage1, width: 767, height: 678, alt: 0 },
+  { src: PHOTOS.manicure, width: 762, height: 1020, alt: 2 },
+];
+const galleryMedia = [
+  { src: PHOTOS.room, width: 1200, height: 897, alt: 1 },
+  { src: PHOTOS.massage1, width: 767, height: 678, alt: 0 },
+  { src: PHOTOS.manicure, width: 762, height: 1020, alt: 2 },
+  { src: PHOTOS.storefront, width: 762, height: 1020, alt: 3 },
+];
 const icons = [Leaf, Sparkles, Flower2];
 
-function Booking({ language, treatment, secondary = false, children, className = '' }) {
-  return <a className={`button ${secondary ? 'button-light' : 'button-primary'} ${className}`} href={bookingUrl(language, treatment)} target="_blank" rel="noreferrer" data-conversion="booking"><MessageCircle size={17} aria-hidden="true" />{children || UI[language].book}<ArrowUpRight size={16} aria-hidden="true" /></a>;
+function Booking({ language, treatment, children, className = '' }) {
+  return <a className={`button button-booking ${className}`} href={bookingUrl(language, treatment)} target="_blank" rel="noreferrer" data-conversion="booking"><MessageCircle size={17} aria-hidden="true" />{children || UI[language].book}<ArrowUpRight size={16} aria-hidden="true" /></a>;
 }
 
 function Navbar({ route }) {
@@ -47,31 +64,196 @@ function Navbar({ route }) {
   </header>;
 }
 
-function Moon({ className = '' }) { return <div className={`moon-object ${className}`} aria-hidden="true"><span /><i /><b /></div>; }
+function Moon() { return <div className="moon-object" aria-hidden="true"><span /><i /><b /></div>; }
 
 function Hero({ language }) {
- const ui = UI[language];
- return <section className="hero shell" id="top" data-testid="hero"><div className="hero-copy"><p className="eyebrow"><span className="tiny-star" aria-hidden="true">✧</span>{ui.experience}</p><h1>{ui.heroA}{' '}<em>{ui.heroB}</em></h1><p className="hero-description">{ui.heroDescription}</p><div className="hero-buttons"><Booking language={language} /><a className="button button-outline" href="#servicios">{ui.explore}<ArrowRight size={17} aria-hidden="true" /></a></div><div className="hero-notes"><span><CalendarDays size={14} aria-hidden="true" />{ui.appointment}</span><span><Heart size={14} aria-hidden="true" />{ui.personal}</span></div></div><div className="hero-visual"><div className="hero-image-frame"><img src={PHOTOS.room} alt={ui.imageAlts[1]} width="1200" height="897" fetchPriority="high" decoding="async" /><span className="image-caption"><MapPin size={14} aria-hidden="true" />{CONTACT.address} · Blanes</span></div><Moon /><span className="visual-label" aria-hidden="true">Lluna Blanca<span>BLANES · GIRONA</span></span></div></section>;
+  const ui = UI[language];
+  const visual = useRef(null);
+
+  function tilt(event) {
+    if (event.pointerType === 'touch') return;
+    const { left, top, width, height } = event.currentTarget.getBoundingClientRect();
+    const x = (event.clientX - left) / width - .5;
+    const y = (event.clientY - top) / height - .5;
+    event.currentTarget.style.setProperty('--tilt-x', `${y * -3.2}deg`);
+    event.currentTarget.style.setProperty('--tilt-y', `${x * 4.5}deg`);
+  }
+
+  function resetTilt(event) {
+    event.currentTarget.style.removeProperty('--tilt-x');
+    event.currentTarget.style.removeProperty('--tilt-y');
+  }
+
+  return (
+    <div className="hero-surface">
+      <section className="hero shell" id="top" data-testid="hero">
+        <div className="hero-copy">
+          <p className="eyebrow"><span className="tiny-star" aria-hidden="true">✧</span>{ui.experience}</p>
+          <h1>{ui.heroA}{' '}<em>{ui.heroB}</em></h1>
+          <p className="hero-description">{ui.heroDescription}</p>
+          <div className="hero-buttons">
+            <Booking language={language}>{ui.whatsappBook}</Booking>
+            <a className="button button-outline" href="#servicios">{ui.explore}<ArrowRight size={17} aria-hidden="true" /></a>
+          </div>
+          <div className="hero-notes">
+            <span><CalendarDays size={15} aria-hidden="true" />{ui.appointment}</span>
+            <span><Heart size={15} aria-hidden="true" />{ui.personal}</span>
+          </div>
+        </div>
+        <div className="hero-visual" ref={visual} onPointerMove={tilt} onPointerLeave={resetTilt}>
+          <div className="hero-photo">
+            <div className="hero-image-frame">
+              <img src={PHOTOS.roomHero} alt={ui.imageAlts[1]} width="1200" height="896" fetchPriority="high" decoding="async" />
+            </div>
+          </div>
+          <a className="image-caption" href="#contacto"><MapPin size={16} aria-hidden="true" />{CONTACT.address} · Blanes</a>
+          <MoonObject stage={visual} />
+        </div>
+      </section>
+    </div>
+  );
 }
 
 function Services({ language }) {
- const ui = UI[language];
- return <section className="section services-section" id="servicios" data-testid="services"><div className="shell"><div className="section-heading"><div><p className="eyebrow">{ui.category}</p><h2>{ui.servicesTitle}</h2></div><p>{ui.serviceIntro}</p></div><div className="category-grid">{categories.map((key,index) => { const Icon = icons[index]; return <article className={`category-card category-${index} reveal`} key={key}><a className="category-image" href={routeFor(key,language)} tabIndex="-1" aria-hidden="true"><img src={categoryImages[index]} alt="" width={index === 0 ? 767 : index === 1 ? 762 : 1200} height={index === 0 ? 678 : index === 1 ? 1020 : 897} loading="lazy" decoding="async" /><span className="category-symbol"><Icon size={25} /></span></a><div className="category-body"><div className="category-topline"><span className="eyebrow">0{index+1}</span><span>{ui.from} {[40,10,30][index]} €</span></div><h3><a href={routeFor(key,language)}>{ui.categories[index]}</a></h3><p>{ui.categoryDescriptions[index]}</p><a className="text-link" href={routeFor(key,language)}>{ui.allPrices}<ArrowRight size={16} aria-hidden="true" /></a><a className="category-book" href={bookingUrl(language,ui.categories[index])} target="_blank" rel="noreferrer">{ui.book}<ArrowUpRight size={14} aria-hidden="true" /></a></div></article>; })}</div></div></section>;
+  const ui = UI[language];
+  return (
+    <section className="section services-section" id="servicios" data-testid="services">
+      <div className="shell">
+        <div className="section-heading">
+          <h2>{ui.servicesTitle}</h2><p>{ui.serviceIntro}</p>
+        </div>
+        <div className="category-grid">
+          {categories.map((key, index) => {
+            const Icon = icons[index];
+            const { src, width, height, price } = categoryMedia[index];
+            return (
+              <article className={`category-card category-${index} reveal`} key={key}>
+                <a className="category-image" href={routeFor(key, language)} tabIndex={-1} aria-hidden="true">
+                  <img src={src} alt="" width={width} height={height} loading="lazy" decoding="async" />
+                </a>
+                <div className="category-body">
+                  <div className="category-topline">
+                    <Icon size={20} aria-hidden="true" /><span>{ui.from} {price}</span>
+                  </div>
+                  <h3>{ui.categories[index]}</h3>
+                  <p>{ui.categoryDescriptions[index]}</p>
+                  <a className="text-link" href={routeFor(key, language)} aria-label={`${ui.allPrices} · ${ui.categories[index]}`}>
+                    {ui.allPrices}<ArrowRight size={17} aria-hidden="true" />
+                  </a>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
 }
 
 function Featured({ language }) {
- const ui = UI[language];
- return <section className="section featured-section"><div className="shell"><div className="section-heading"><div><p className="eyebrow">{ui.featured}</p><h2>{ui.featuredTitle}</h2></div><p>{ui.featuredIntro}</p></div><div className="featured-grid">{featured.map((key,index) => { const page = pageContent(key,language); return <article className="treatment-card reveal" key={key}><span className="treatment-number">0{index+1}</span><h3><a href={routeFor(key,language)}>{page.item.name}</a></h3><p>{page.intro}</p><div className="treatment-bottom"><strong>{page.item.price}</strong><a className="text-link" href={routeFor(key,language)}>{ui.details}<ArrowUpRight size={16} aria-hidden="true" /></a></div><Booking language={language} treatment={page.item.name} secondary /></article>; })}</div><p className="tariff-note">{ui.tariffNote}</p></div></section>;
+  const ui = UI[language];
+  const [selected, setSelected] = useState(featured[0]);
+
+  return (
+    <section className="section featured-section" aria-labelledby="featured-title">
+      <div className="shell featured-grid">
+        <div className="featured-copy">
+          <p className="eyebrow">{ui.featured}</p>
+          <h2 id="featured-title">{ui.featuredTitle}</h2>
+          <p>{ui.featuredIntro}</p>
+          <div className="featured-options">
+            {featured.map(key => {
+              const { item } = pageContent(key, language);
+              return (
+                <button key={key} type="button" aria-pressed={key === selected} aria-controls={`featured-${key}`} onClick={() => setSelected(key)}>
+                  <span>{item.name}</span><strong>{item.price}</strong><ChevronRight size={18} aria-hidden="true" />
+                </button>
+              );
+            })}
+          </div>
+        </div>
+        {featured.map((key, index) => {
+          const page = pageContent(key, language);
+          const { src, width, height, alt } = featuredMedia[index];
+          return (
+            <article key={key} id={`featured-${key}`} className="featured-card" hidden={key !== selected}>
+              <img src={src} alt={ui.imageAlts[alt]} width={width} height={height} loading="lazy" decoding="async" />
+              <div className="featured-details">
+                <h3>{page.item.name}</h3>
+                <p>{page.intro}</p>
+                <div className="featured-actions">
+                  <Booking language={language} treatment={page.item.name} />
+                  <a className="text-link" href={routeFor(key, language)}>{ui.details}<ArrowUpRight size={16} aria-hidden="true" /></a>
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+  );
 }
 
 function About({ language }) {
  const ui = UI[language];
- return <section className="section about-section" id="sobre" data-testid="about"><div className="shell about-grid"><div className="about-image reveal"><img src={PHOTOS.storefront} alt={ui.imageAlts[3]} width="762" height="1020" loading="lazy" decoding="async" /><span className="photo-note">Lluna Blanca<span>Blanes · Girona</span></span></div><div className="about-copy"><p className="eyebrow">{ui.teamEyebrow}</p><h2>{ui.teamTitle}</h2><p>{ui.teamIntro}</p><div className="people"><article><span className="person-mark" aria-hidden="true">N</span><div><h3>Nuri</h3><span>{ui.nuri}</span><p>{ui.nuriText}</p></div></article><article><span className="person-mark" aria-hidden="true">I</span><div><h3>Isa</h3><span>{ui.isa}</span><p>{ui.isaText}</p></div></article></div></div></div><div className="shell values">{ui.values.map(([title,text],i) => { const Icon = icons[i]; return <div key={title}><Icon size={23} aria-hidden="true" /><div><h3>{title}</h3><p>{text}</p></div></div>; })}</div></section>;
+ return <section className="section about-section" id="sobre" data-testid="about"><div className="shell about-grid"><div className="about-image reveal"><img src={PHOTOS.storefront} alt={ui.imageAlts[3]} width="762" height="1020" loading="lazy" decoding="async" /></div><div className="about-copy"><p className="eyebrow">{ui.teamEyebrow}</p><h2>{ui.teamTitle}</h2><p>{ui.teamIntro}</p><div className="people"><article><span className="person-mark" aria-hidden="true">N</span><div><h3>Nuri</h3><span>{ui.nuri}</span><p>{ui.nuriText}</p></div></article><article><span className="person-mark" aria-hidden="true">I</span><div><h3>Isa</h3><span>{ui.isa}</span><p>{ui.isaText}</p></div></article></div></div></div><div className="shell values">{ui.values.map(([title,text],i) => { const Icon = icons[i]; return <div key={title}><Icon size={23} aria-hidden="true" /><div><h3>{title}</h3><p>{text}</p></div></div>; })}</div></section>;
 }
 
 function Gallery({ language }) {
- const ui = UI[language];
- return <section className="section gallery-section" id="galeria"><div className="shell"><div className="section-heading"><div><p className="eyebrow">{COPY[language].gallery.eyebrow}</p><h2>{ui.galleryTitle}</h2></div><p>{ui.galleryText}</p></div><div className="gallery-grid">{[PHOTOS.room,PHOTOS.massage1,PHOTOS.manicure].map((src,i) => <figure key={src} className="reveal"><img src={src} alt={ui.imageAlts[[1,0,2][i]]} loading="lazy" decoding="async" width={[1200,767,762][i]} height={[897,678,1020][i]} /></figure>)}</div></div></section>;
+  const ui = UI[language];
+  const [photo, setPhoto] = useState(0);
+  const [open, setOpen] = useState(false);
+  const opener = useRef(null);
+  const current = galleryMedia[photo];
+
+  function move(direction) {
+    setPhoto(index => (index + direction + galleryMedia.length) % galleryMedia.length);
+  }
+
+  return (
+    <section className="section gallery-section" id="galeria">
+      <div className="shell">
+        <div className="section-heading"><h2>{ui.galleryTitle}</h2><p>{ui.galleryText}</p></div>
+        <div className="gallery-grid">
+          {galleryMedia.map(({ src, width, height, alt }, index) => (
+            <figure key={src} className="reveal">
+              <button type="button" aria-label={`${ui.galleryOpen}: ${ui.imageAlts[alt]}`} onClick={event => {
+                opener.current = event.currentTarget;
+                setPhoto(index);
+                setOpen(true);
+              }}>
+                <img src={src} alt="" loading="lazy" decoding="async" width={width} height={height} />
+                <span className="gallery-expand"><Maximize2 size={17} aria-hidden="true" /></span>
+              </button>
+            </figure>
+          ))}
+        </div>
+      </div>
+      <Dialog open={open} onOpenChange={setOpen}>
+        <DialogContent
+          className="gallery-dialog"
+          closeLabel={COPY[language].nav.close}
+          aria-describedby={undefined}
+          onCloseAutoFocus={event => {
+            event.preventDefault();
+            opener.current?.focus();
+          }}
+          onKeyDown={event => {
+            if (event.key === 'ArrowLeft') move(-1);
+            if (event.key === 'ArrowRight') move(1);
+          }}
+        >
+          <DialogTitle className="sr-only">{ui.galleryTitle}</DialogTitle>
+          <img src={current.src} alt={ui.imageAlts[current.alt]} width={current.width} height={current.height} />
+          <div className="gallery-controls">
+            <button type="button" aria-label={ui.galleryPrevious} onClick={() => move(-1)}><ChevronLeft size={22} aria-hidden="true" /></button>
+            <p aria-live="polite">{ui.imageAlts[current.alt]} <span>{photo + 1} / {galleryMedia.length}</span></p>
+            <button type="button" aria-label={ui.galleryNext} onClick={() => move(1)}><ChevronRight size={22} aria-hidden="true" /></button>
+          </div>
+        </DialogContent>
+      </Dialog>
+    </section>
+  );
 }
 
 function Reviews({ language }) {
@@ -92,7 +274,7 @@ function Faq({ language, items = COPY[language].faq.items }) {
 
 function FinalCTA({ language }) {
  const ui=UI[language];
- return <section className="final-cta"><div className="shell"><p className="eyebrow">Lluna Blanca · Blanes</p><h2>{ui.finalA}<br /><em>{ui.finalB}</em></h2><p>{ui.finalText}</p><div className="final-buttons"><Booking language={language} secondary /><a className="button button-cream-outline" href={`tel:${CONTACT.phone}`}><Phone size={17} aria-hidden="true" />{COPY[language].contact.call} {CONTACT.phoneDisplay}</a></div><Moon /></div></section>;
+ return <section className="final-cta"><div className="shell"><p className="eyebrow">Lluna Blanca · Blanes</p><h2>{ui.finalA}<br /><em>{ui.finalB}</em></h2><p>{ui.finalText}</p><div className="final-buttons"><Booking language={language} /><a className="button button-cream-outline" href={`tel:${CONTACT.phone}`}><Phone size={17} aria-hidden="true" />{COPY[language].contact.call} {CONTACT.phoneDisplay}</a></div><Moon /></div></section>;
 }
 
 function Footer({ language }) {
@@ -101,8 +283,32 @@ function Footer({ language }) {
 }
 
 function TariffGroup({ group, language }) {
- const ui=UI[language];
- return <section className="tariff-group" id={group.id}><h3>{group.label}</h3><p>{group.intro}</p><div className="tariff-list">{group.items.map(item => <article className="tariff-row" key={item.name}><div><h4>{item.name}</h4><p>{item.desc}</p><small>{item.detail}</small></div><div className="tariff-action"><strong>{item.price}</strong><a href={bookingUrl(language,item.name)} target="_blank" rel="noreferrer" className="text-link" aria-label={`${ui.book}: ${item.name}`} data-conversion="booking">{ui.book}<ArrowUpRight size={15} aria-hidden="true" /></a></div></article>)}</div></section>;
+  const ui = UI[language];
+  return (
+    <section className="tariff-group" id={group.id}>
+      <h3>{group.label}</h3>
+      <p>{group.intro}</p>
+      <div className="tariff-list">
+        {group.items.map(item => (
+          <article className="tariff-row" key={item.name}>
+            <div>
+              <h4>{item.pageKey ? (
+                <a href={routeFor(item.pageKey, language)}>{item.name}<ArrowRight size={16} aria-hidden="true" /></a>
+              ) : item.name}</h4>
+              <p>{item.desc}</p>
+              <small>{item.detail}</small>
+            </div>
+            <div className="tariff-action">
+              <strong>{item.price}</strong>
+              <a href={bookingUrl(language, item.name)} target="_blank" rel="noreferrer" className="text-link" aria-label={`${ui.book}: ${item.name}`} data-conversion="booking">
+                {ui.book}<ArrowUpRight size={15} aria-hidden="true" />
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
 }
 
 function ServicePage({ route }) {
@@ -110,8 +316,30 @@ function ServicePage({ route }) {
  const groups=getGroups(language).filter(g => page.groupIds.includes(g.id));
  const related=page.item ? featured.filter(k=>k!==key).concat(page.parent) : categories.filter(k=>k!==key).concat(key==='massages'?featured.slice(0,2):key==='beauty'?['facial']:[]);
  return <><section className="shell service-hero"><nav className="breadcrumbs" aria-label={ui.home}><a href={routeFor('home',language)}>{ui.home}</a><span aria-hidden="true">/</span>{page.parent!=='home'&&<><a href={routeFor(page.parent,language)}>{ui.categories[categories.indexOf(page.parent)]}</a><span aria-hidden="true">/</span></>}<span aria-current="page">{page.item?.name || ui.categories[categories.indexOf(key)]}</span></nav><div className="service-hero-grid"><div><p className="eyebrow">Lluna Blanca · {ui.experience}</p><h1>{page.title}</h1><p className="lead">{page.intro}</p>{page.item&&<p className="service-price">{page.item.price}<small>{ui.appointment}</small></p>}<div className="hero-buttons"><Booking language={language} treatment={page.item?.name || page.title} /><a className="button button-outline" href={page.item?'#sesion':'#tarifas'}>{page.item?ui.session:ui.treatments}<ArrowRight size={16} aria-hidden="true" /></a></div></div><img src={key==='beauty'||key==='facial'?PHOTOS.manicure:key==='therapies'?PHOTOS.room:PHOTOS.massage1} alt={ui.imageAlts[key==='beauty'||key==='facial'?2:key==='therapies'?1:0]} width="767" height="678" fetchPriority="high" /></div></section>
- {page.item ? <section className="section shell treatment-explanation"><p className="eyebrow">{page.item.name}</p><h2>{ui.details}</h2><p>{page.explanation}</p><p className="tariff-note">{ui.tariffNote}</p></section> : <section className="section tariff-section" id="tarifas"><div className="shell"><p className="eyebrow">{COPY[language].services.eyebrow}</p><h2>{ui.treatments}</h2>{groups.length>1&&<nav className="tariff-jumps" aria-label={ui.treatments}>{groups.map(group=><a href={`#${group.id}`} key={group.id}>{group.label}</a>)}</nav>}{groups.map(group=><TariffGroup key={group.id} group={group} language={language} />)}<p className="tariff-note">{ui.tariffNote}</p></div></section>}
- <section className="section session-section" id="sesion"><div className="shell"><h2>{ui.session}</h2><div className="session-grid">{ui.sessionSteps.map(([title,text],i)=><article key={title}><span>0{i+1}</span><h3>{title}</h3><p>{text}</p></article>)}</div>{(key==='therapies'||key==='massages'||key==='relaxing'||key==='tension')&&<p className="tariff-note">{ui.healthNote}</p>}</div></section><Faq language={language} items={page.faqs} /><section className="section shell related-section"><h2>{ui.related}</h2><div>{related.map(k=><a className="button button-outline" href={routeFor(k,language)} key={k}>{pageContent(k,language).item?.name || ui.categories[categories.indexOf(k)]}<ArrowUpRight size={16} aria-hidden="true" /></a>)}</div></section><FinalCTA language={language} /></>;
+ {page.item ? <section className="section shell treatment-explanation"><p className="eyebrow">{page.item.name}</p><h2>{ui.treatmentOverview}</h2><p>{page.explanation}</p></section> : <section className="section tariff-section" id="tarifas"><div className="shell"><p className="eyebrow">{COPY[language].services.eyebrow}</p><h2>{ui.treatments}</h2>{groups.length>1&&<nav className="tariff-jumps" aria-label={ui.treatments}>{groups.map(group=><a href={`#${group.id}`} key={group.id}>{group.label}</a>)}</nav>}{groups.map(group=><TariffGroup key={group.id} group={group} language={language} />)}</div></section>}
+ <section className="section session-section" id="sesion"><div className="shell"><h2>{ui.session}</h2><div className="session-grid">{ui.sessionSteps.map(([title,text],i)=><article key={title}><span>0{i+1}</span><h3>{title}</h3><p>{text}</p></article>)}</div></div></section><Faq language={language} items={page.faqs} /><section className="section shell related-section"><h2>{ui.related}</h2><div>{related.map(k=><a className="button button-outline" href={routeFor(k,language)} key={k}>{pageContent(k,language).item?.name || ui.categories[categories.indexOf(k)]}<ArrowUpRight size={16} aria-hidden="true" /></a>)}</div></section><FinalCTA language={language} /></>;
+}
+
+function MobileBooking({ language }) {
+  const ui = UI[language];
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const booking = document.querySelector('#main .hero-buttons [data-conversion="booking"]');
+    if (!booking || !('IntersectionObserver' in window)) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      setVisible(!entry.isIntersecting && entry.boundingClientRect.bottom <= (entry.rootBounds?.top ?? 70));
+    }, { rootMargin: '-70px 0px 0px 0px' });
+    observer.observe(booking);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div className="mobile-booking" data-visible={visible}>
+      <Booking language={language}>{ui.whatsappBook}</Booking>
+      <a href={`tel:${CONTACT.phone}`} aria-label={`${COPY[language].nav.call} ${CONTACT.phoneDisplay}`}><Phone size={19} aria-hidden="true" /></a>
+    </div>
+  );
 }
 
 export function WellnessSite({ route }) {
@@ -124,5 +352,5 @@ export function WellnessSite({ route }) {
  },[]);
  return <div className="wellness-site"><a className="skip-link" href="#main">{ui.skip}</a><Navbar route={route} /><main id="main">
  {key==='home'?<><Hero language={language} /><Services language={language} /><Featured language={language} /><About language={language} /><Gallery language={language} /><Reviews language={language} /><Contact language={language} /><Faq language={language} /><FinalCTA language={language} /></>:LEGAL_CONTENT[language]?.[key]?<article className="shell legal-page"><p className="eyebrow">Lluna Blanca · Blanes</p><h1>{ui.legalTitles[key]}</h1><div className="legal-content">{LEGAL_CONTENT[language][key].split('\n\n').map((paragraph,i)=><p key={i}>{paragraph}</p>)}</div><a className="text-link" href={routeFor('home',language)}>{ui.back}<ArrowRight size={16} aria-hidden="true" /></a></article>:key==='404'?<section className="shell not-found"><p className="eyebrow">404 · Lluna Blanca</p><h1>{ui.notFound}</h1><p>{ui.notFoundText}</p><a className="button button-primary" href={routeFor('home',language)}>{ui.back}<ArrowRight size={16} aria-hidden="true" /></a></section>:<ServicePage route={route} />}
- </main><Footer language={language} />{!ui.legalTitles[key]&&<div className="mobile-booking"><Booking language={language} /><a href={`tel:${CONTACT.phone}`} aria-label={`${COPY[language].nav.call} ${CONTACT.phoneDisplay}`}><Phone size={19} /></a></div>}</div>;
+ </main><Footer language={language} />{!ui.legalTitles[key] && key !== '404' && <MobileBooking language={language} />}</div>;
 }

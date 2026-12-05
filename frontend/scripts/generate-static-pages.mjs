@@ -28,9 +28,10 @@ function schema(key,language,content,url) {
  if(content.groupIds) {
   const services=content.item?[content.item]:getGroups(language).filter(group=>content.groupIds.includes(group.id)).flatMap(group=>group.items);
   for(const item of services) {
-   const service={'@type':'Service',name:item.name,description:item.desc,url,provider:{'@id':businessId},areaServed:{'@type':'City',name:'Blanes'}};
+   const serviceUrl = item.pageKey ? abs(routeFor(item.pageKey, language)) : url;
+   const service={'@type':'Service',name:item.name,description:item.desc,url:serviceUrl,provider:{'@id':businessId},areaServed:{'@type':'City',name:'Blanes'}};
    const number=item.price.match(/^([\d]+)\s*€/);
-   if(number) service.offers={'@type':'Offer',price:number[1],priceCurrency:'EUR',url,seller:{'@id':businessId}};
+   if(number) service.offers={'@type':'Offer',price:number[1],priceCurrency:'EUR',url:serviceUrl,seller:{'@id':businessId}};
    graph.push(service);
   }
  }
@@ -41,10 +42,12 @@ function schema(key,language,content,url) {
 async function emit(key,language,route) {
  const content=pageContent(key,language),url=abs(route);
  let html=template.replace(/<html lang="[^"]+">/,`<html lang="${language}">`);
- const heroImage=key==='home'||key==='therapies'?PHOTOS.room:key==='beauty'||key==='facial'?PHOTOS.manicure:PHOTOS.massage1;
+ const serviceImages = { therapies: PHOTOS.room, beauty: PHOTOS.manicure, facial: PHOTOS.manicure };
+ const heroImage = key === 'home' ? PHOTOS.roomHero : (serviceImages[key] || PHOTOS.massage1);
  if(!UI[language].legalTitles[key]) html=html.replace(/(<link rel="preload" as="image" href=")[^"]+("[^>]*>)/,`$1${heroImage}$2`);
  else html=html.replace(/<link rel="preload" as="image"[^>]*>/,'');
- const title=content.title.includes('Lluna Blanca')?content.title:content.title+' | Lluna Blanca';
+ const baseTitle = content.seoTitle || content.title;
+ const title = baseTitle.includes('Lluna Blanca') ? baseTitle : baseTitle + ' | Lluna Blanca';
  html=html.replace(/<title>.*?<\/title>/,`<title>${escape(title)}</title>`);
  html=html.replace(/<meta name="description" content="[^"]*"\s*\/>/,`<meta name="description" content="${escape(content.description)}"/>`);
  html=html.replace(/<link rel="canonical" href="[^"]*"\s*\/>/,`<link rel="canonical" href="${url}"/>`);
